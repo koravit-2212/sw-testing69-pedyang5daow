@@ -35,6 +35,22 @@ FCA ระบุว่าสาเหตุโดยตรงของปัญ�
 ปัญหาเหล่านี้เป็นเรื่องการออกแบบระดับระบบและโครงสร้างพื้นฐาน ไม่ได้อยู่ในฟังก์ชันใดฟังก์ชันหนึ่ง จึงจัดอยู่ในขั้น High Level Design
 ข้อบกพร่องรองอยู่ที่ขั้น *Low Level Design / Coding* เพราะ FCA ระบุว่ามีปัญหาด้านโค้ดร่วมด้วย 
 
+## 5 การทดสอบระดับใดควรจับได้ V-Model
+
+ข้อบกพร่องของระบบ TSB Bank ควรถูกตรวจพบตั้งแต่ขั้นตอนการทดสอบตาม V-Model ก่อนนำระบบ Proteo4UK
+
+Integration Testing
+ควรตรวจพบปัญหาการตั้งค่า Data Centre ทั้งสองแห่งที่ไม่สอดคล้องกัน รวมถึงปัญหาการเชื่อมต่อและการทำงานร่วมกันของระบบย่อย โดย TSB ไม่ได้ทดสอบโครงสร้างพื้นฐานทั้งสอง Data Centre ในรูปแบบ Active-Active เหมือนกับระบบ Production จริง ทำให้ไม่สามารถตรวจพบปัญหาที่อาจเกิดขึ้นเมื่อระบบทำงานพร้อมกันทั้งสองแห่งได้อย่างเพียงพอ [3] [5]
+
+System Testing
+ควรตรวจพบปัญหาด้านความจุของระบบและประสิทธิภาพการทำงานเมื่อมีผู้ใช้งานจำนวนมาก รวมถึงทดสอบ Infrastructure Testing, Performance Testing และ Disaster Recovery Testing เพื่อให้มั่นใจว่าระบบสามารถรองรับการให้บริการได้อย่างต่อเนื่อง รายงาน PRA ระบุว่าการทดสอบ Non-Functional Testing มีความสำคัญต่อการประเมินความพร้อมของระบบ แต่การทดสอบบางส่วนไม่ได้ดำเนินการในสภาพแวดล้อมที่เหมือนกับระบบจริง [1] [5]
+
+Acceptance Testing
+ควรตรวจพบว่าระบบใหม่สามารถรองรับการใช้งานจริงของธนาคารและลูกค้าได้หรือไม่ เช่น การเข้าสู่ระบบ การโอนเงิน การชำระเงิน และการใช้งานผ่าน Internet Banking และ Mobile Banking โดย FCA ระบุว่าการทดสอบ Functional Testing ซึ่งรวมถึง User Acceptance Testing (UAT) มีปัญหาด้านความล่าช้าและการดำเนินการ Regression Testing ที่ไม่เป็นไปตามแผน [1] [3]
+
+Regression Testing
+ควรตรวจสอบว่าการย้ายระบบหรือการแก้ไขส่วนประกอบใหม่ไม่ส่งผลกระทบต่อฟังก์ชันเดิมของธนาคาร เช่น การตรวจสอบยอดเงิน การโอนเงิน และการชำระเงินผ่านช่องทางต่าง ๆ โดย FCA ระบุว่าการทดสอบ Regression Testing ที่วางแผนไว้ไม่ได้ดำเนินการครบถ้วนตามแผน ซึ่งเพิ่มความเสี่ยงต่อการเกิดปัญหาหลังเปิดใช้งานระบบใหม่ [1]
+
 (หัวข้อ 3 ถึง 5 เขียนต่อในรูปแบบเดียวกัน)
 
 
@@ -47,6 +63,7 @@ FCA ระบุว่าสาเหตุโดยตรงของปัญ�
 - Bank of England. (2022, ธ.ค.). *TSB fined for operational resilience failings* [ข่าวประชาสัมพันธ์]. https://www.bankofengland.co.uk/news/2022/december/tsb-fined-for-operational-resilience-failings
 - Tech Monitor. (2019). Slaughter and May‘s TSB report [ข่าว]. https://www.techmonitor.ai/leadership/digital-transformation/slaughter-and-may-tsb
 - The Register. (2018, 21 มิ.ย.). Test Systems Better, IBM tells UK IT meltdown bank TSB [ข่าว]. https://www.theregister.com/2018/06/21/tsb_slammed_testing_it_meltdown_ibm/
+- Prudential Regulation Authority. (2022). Final Notice to TSB Bank plc, paragraphs 2.20–2.24.https://www.addleshawgoddard.com/globalassets/insights/commercial-services/final-notice-from-pra-to-tsb-bank.pdf
 
 ## การใช้ AI
 
