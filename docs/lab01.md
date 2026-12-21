@@ -26,17 +26,25 @@ Error: พนักงานดูแลระบบทำงานผิดพ�
 
 Defect: มีโค้ดเก่าที่ชื่อ Power Peg ที่ไม่ได้ใช้งานแล้วหลงเหลืออยู่ในระบบ 
 
-Failure: ระบบซื้อขายหุ้นเกิดความผิดปกติ โดยมีการส่งคำสั่งซื้อขายหุ้นออกไปจำนวนมาก ทั้งที่ไม่ได้เป็นความต้องการของผู้ใช้งาน 
+Failure: ระบบซื้อขายหุ้นเกิดความผิดปกติ โดยมีการส่งคำสั่งซื้อขายหุ้นออกไปจำนวนมาก ทั้งที่ไม่ได้เป็นความต้องการของผู้ใช้งาน
+
+## 4 หลุดจากขั้นไหนของ V-Model
+
+ข้อบกพร่องหลักเกิดที่ขั้น *High Level Design* ซึ่งเป็นขั้นออกแบบสถาปัตยกรรมของแพลตฟอร์ม Proteo4UK ที่ต้องรันบน data centre 2 แห่งพร้อมกัน และกระจายโหลดระหว่างสองแห่ง
+FCA ระบุว่าสาเหตุโดยตรงของปัญหาส่วนใหญ่มาจากการตั้งค่าระบบ (configuration) ความจุ (capacity) และโค้ด [7] รายงานของ Slaughter and May ชี้ว่าการตั้งค่า data centre ทั้งสองแห่งเป็นสาเหตุสำคัญที่ทำให้ลูกค้าเดือดร้อน [8] และ IBM พบปัญหาการกระจายโหลดข้าม data centre (global load balancing) [9]
+ปัญหาเหล่านี้เป็นเรื่องการออกแบบระดับระบบและโครงสร้างพื้นฐาน ไม่ได้อยู่ในฟังก์ชันใดฟังก์ชันหนึ่ง จึงจัดอยู่ในขั้น High Level Design
+ข้อบกพร่องรองอยู่ที่ขั้น *Low Level Design / Coding* เพราะ FCA ระบุว่ามีปัญหาด้านโค้ดร่วมด้วย [7]
 
 (หัวข้อ 3 ถึง 5 เขียนต่อในรูปแบบเดียวกัน)
 
 
 ## แหล่งอ้างอิง
 
-- Financial Conduct Authority. (2022). *TSB fined £48.65m for operational resilience failings* [ข่าวประชาสัมพันธ์]. https://www.fca.org.uk/news/press-releases/tsb-fined-4865m-operational-resilience-failings
-- Computer Weekly. (2022). *TSB hit with huge fine after IT migration disaster* [ข่าว]. https://www.computerweekly.com/news/252528519/TSB-hit-with-huge-fine-after-IT-migration-disaster
-- Mishcon de Reya. (2023, 27 ม.ค.). *Following a joint investigation the PRA and FCA have fined TSB Bank £48m following its 2018 IT meltdown* [บทความ]. https://www.mishcon.com/news/following-a-joint-investigation-the-pra-and-fca-have-fined-tsb-bank-48m-following-its-2018-it-meltdown
-- Bank of England. (2022, ธ.ค.). *TSB fined for operational resilience failings* [ข่าวประชาสัมพันธ์]. https://www.bankofengland.co.uk/news/2022/december/tsb-fined-for-operational-resilience-failings
+- CrowdStrike. (2024). External Technical Root Cause Analysis - Channel File 291.
+- Financial Conduct Authority. (2022, 20 ธ.ค.). Final Notice: TSB Bank plc [หนังสือแจ้งคำสั่งลงโทษ]. https://fs-cp.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf
+- Tech Monitor. (2019). Slaughter and May‘s TSB report [ข่าว]. https://www.techmonitor.ai/leadership/digital-transformation/slaughter-and-may-tsb
+- The Register. (2018, 21 มิ.ย.). Test Systems Better, IBM tells UK IT meltdown bank TSB [ข่าว]. https://www.theregister.com/2018/06/21/tsb_slammed_testing_it_meltdown_ibm/
+
 
 ## การใช้ AI
 
